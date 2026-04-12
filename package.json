@@ -1,6 +1,7 @@
 {
-  "name": "atmosfera",
+  "name": "@alrehla/atmosfera",
   "version": "0.1.0",
+  "main": "src/lib/index.ts",
   "private": true,
   "scripts": {
     "dev": "next dev",
