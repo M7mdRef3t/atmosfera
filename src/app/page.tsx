@@ -323,6 +323,13 @@ Atmosfera.apply(theme);`;
       {/* ─── Footer ─── */}
       <footer className="footer">
         <div className="container">
+          <nav className="footer__links" aria-label="Alrehla platforms">
+            <a href="https://dawayir.alrehla.app/">Dawayir</a>
+            <a href="https://taqa.alrehla.app/">Taqa</a>
+            <a href="https://ai.alrehla.app/" lang="ar">الرحّالة</a>
+            <a href="https://rawaq.alrehla.app/">Rawaq</a>
+            <a href="https://alrehla.app/#hub">Alrehla Hub</a>
+          </nav>
           <p>
             Atmosfera — A product by <a href="https://alrehla.app">الرحلة (Alrehla)</a> · 
             © {new Date().getFullYear()}

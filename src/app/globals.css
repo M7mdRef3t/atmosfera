@@ -280,6 +280,15 @@ code, pre { font-family: 'IBM Plex Mono', monospace; }
   border-top: 1px solid var(--border-soft);
   text-align: center; font-size: 13px; color: var(--text-muted);
 }
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+  margin-bottom: 12px;
+}
+.footer__links a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer__links a:hover, .footer__links a:focus-visible { text-decoration: underline; }
 .footer a { color: var(--accent-teal); }
 
 /* ─── Animations ─────────────────────────── */
