@@ -13,7 +13,7 @@ export default function DocsPage() {
           ← Back to Home
         </Link>
 
-        <h1 style={{ fontSize: 40, fontWeight: 900, marginBottom: 16 }}>Documentation</h1>
+        <h1 style={{ fontSize: 'clamp(24px, 8vw, 40px)', overflowWrap: 'anywhere', fontWeight: 900, marginBottom: 16 }}>Documentation</h1>
         <p style={{ color: 'var(--text-secondary)', marginBottom: 48, fontSize: 16 }}>
           Everything you need to integrate Atmosfera into your application.
         </p>
@@ -102,6 +102,7 @@ const { theme } = await response.json();
         {/* Emotional States */}
         <section style={{ marginBottom: 48 }}>
           <h2 style={{ fontSize: 24, fontWeight: 700, marginBottom: 16 }}>Emotional States</h2>
+          <div role="region" aria-label="Emotional states" tabIndex={0} style={{ overflowX: "auto" }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-soft)' }}>
@@ -128,6 +129,7 @@ const { theme } = await response.json();
               ))}
             </tbody>
           </table>
+          </div>
         </section>
 
         <footer style={{ borderTop: '1px solid var(--border-soft)', paddingTop: 32, marginTop: 64, textAlign: 'center', fontSize: 13, color: 'var(--text-muted)' }}>

@@ -14,6 +14,12 @@ const VALID_STATES: EmotionalState[] = ["crisis", "struggling", "stable", "thriv
 const VALID_TIMES: TimeOfDay[] = ["morning", "afternoon", "evening", "night"];
 const VALID_MODES: ThemeMode[] = ["light", "dark", "auto"];
 
+function percentage(value: unknown, fallback: number) {
+  if (typeof value !== "number" && (typeof value !== "string" || !value.trim())) return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : fallback;
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -23,9 +29,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: `Invalid state. Must be one of: ${VALID_STATES.join(", ")}` }, { status: 400 });
     }
 
-    const tension = Math.max(0, Math.min(100, Number(body.tension) || 50));
-    const shadow = Math.max(0, Math.min(100, Number(body.shadow) || 30));
-    const engagement = Math.max(0, Math.min(100, Number(body.engagement) || 60));
+    const tension = percentage(body.tension, 50);
+    const shadow = percentage(body.shadow, 30);
+    const engagement = percentage(body.engagement, 60);
 
     const timeOfDay: TimeOfDay | undefined =
       body.timeOfDay && VALID_TIMES.includes(body.timeOfDay) ? body.timeOfDay : undefined;

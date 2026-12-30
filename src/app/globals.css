@@ -92,6 +92,13 @@ code, pre { font-family: 'IBM Plex Mono', monospace; }
 .nav__links { display: flex; gap: 24px; }
 .nav__links a { font-size: 14px; color: var(--text-secondary); transition: color 0.2s; }
 .nav__links a:hover { color: var(--text-primary); }
+@media (max-width: 640px) {
+  .nav { padding: 10px 0 0; }
+  .nav__inner { flex-direction: column; padding-inline: 10px; }
+  .nav__links { width: 100%; justify-content: space-evenly; gap: 4px; flex-wrap: wrap; }
+  .nav__links a { font-size: clamp(12px, 3.4vw, 14px); display: flex; align-items: center; min-height: 44px; }
+  section[id] { scroll-margin-top: 96px; }
+}
 
 /* ─── Buttons ────────────────────────────── */
 .btn {

@@ -24,7 +24,7 @@ export default function HomePage() {
   const [shadow, setShadow] = useState(20);
   const [engagement, setEngagement] = useState(70);
   const [mode, setMode] = useState<ThemeMode>("dark");
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "pending" | "success" | "error">("idle");
   const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const theme = useMemo(() => {
     if (!hydrated) return null;
@@ -34,7 +34,7 @@ export default function HomePage() {
     });
   }, [hydrated, state, tension, shadow, engagement, mode]);
 
-  const copyCode = () => {
+  const copyCode = async () => {
     const code = `import { Atmosfera } from '@alrehla/atmosfera';
 
 const theme = Atmosfera.generate({
@@ -43,9 +43,14 @@ const theme = Atmosfera.generate({
 });
 
 Atmosfera.apply(theme);`;
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setCopyStatus("pending");
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopyStatus("success");
+      setTimeout(() => setCopyStatus("idle"), 2000);
+    } catch {
+      setCopyStatus("error");
+    }
   };
 
   const previewStyle = theme ? {
@@ -169,8 +174,8 @@ Atmosfera.apply(theme);`;
                   </div>
                 </div>
 
-                <button className="btn btn--ghost" onClick={copyCode} style={{ width: '100%', justifyContent: 'center' }}>
-                  {copied ? '✅ Copied!' : '📋 Copy Code'}
+                <button className="btn btn--ghost" onClick={copyCode} aria-live="polite" disabled={copyStatus === "pending" || copyStatus === "success"} style={{ width: '100%', justifyContent: 'center' }}>
+                  {copyStatus === "error" ? "Copy failed. Try again" : copyStatus === "pending" ? "Copying..." : copyStatus === "success" ? '✅ Copied!' : '📋 Copy Code'}
                 </button>
               </div>
 
