@@ -333,6 +333,7 @@ Atmosfera.apply(theme);`;
         <div className="container">
           <nav className="footer__links" aria-label="Alrehla platforms">
             <a href="https://dawayir.alrehla.app/">Dawayir</a>
+            <a href="https://masarat.alrehla.app/">Masarat</a>
             <a href="https://taqa.alrehla.app/">Taqa</a>
             <a href="https://ai.alrehla.app/" lang="ar">الرحّالة</a>
             <a href="https://rawaq.alrehla.app/">Rawaq</a>
