@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { generate, apply } from "@/lib/engine";
-import type { EmotionalState, ThemeMode, AtmosferaTheme } from "@/lib/types";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { generate } from "@/lib/engine";
+import type { EmotionalState, ThemeMode } from "@/lib/types";
 
 const STATES: { id: EmotionalState; label: string; emoji: string }[] = [
   { id: "crisis", label: "Crisis", emoji: "🌊" },
@@ -12,24 +13,26 @@ const STATES: { id: EmotionalState; label: string; emoji: string }[] = [
   { id: "flow", label: "Flow", emoji: "✨" },
 ];
 
+// Theme generation reads the visitor's local time, which can differ from the server.
+const subscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
 export default function HomePage() {
   const [state, setState] = useState<EmotionalState>("stable");
   const [tension, setTension] = useState(30);
   const [shadow, setShadow] = useState(20);
   const [engagement, setEngagement] = useState(70);
   const [mode, setMode] = useState<ThemeMode>("dark");
-  const [theme, setTheme] = useState<AtmosferaTheme | null>(null);
   const [copied, setCopied] = useState(false);
-
-  const updateTheme = useCallback(() => {
-    const t = generate({
+  const hydrated = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  const theme = useMemo(() => {
+    if (!hydrated) return null;
+    return generate({
       emotion: { state, tension, shadow, engagement },
       mode,
     });
-    setTheme(t);
-  }, [state, tension, shadow, engagement, mode]);
-
-  useEffect(() => { updateTheme(); }, [updateTheme]);
+  }, [hydrated, state, tension, shadow, engagement, mode]);
 
   const copyCode = () => {
     const code = `import { Atmosfera } from '@alrehla/atmosfera';
@@ -60,10 +63,10 @@ Atmosfera.apply(theme);`;
       {/* ─── Navigation ─── */}
       <nav className="nav">
         <div className="container nav__inner">
-          <a href="/" className="nav__logo">
+          <Link href="/" className="nav__logo">
             <div className="nav__logo-orb" />
             <span>Atmosfera</span>
-          </a>
+          </Link>
           <div className="nav__links">
             <a href="#playground">Playground</a>
             <a href="#features">Features</a>
