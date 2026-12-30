@@ -241,7 +241,7 @@ code, pre { font-family: 'IBM Plex Mono', monospace; }
 }
 
 /* ─── Feature Cards ──────────────────────── */
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .feature-card {
   padding: 32px; border-radius: var(--radius-lg);
   background: var(--bg-card); border: 1px solid var(--border-soft);
